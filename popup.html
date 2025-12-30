@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UX Doktor</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 UX Doktor</h1>
+            <p class="subtitle">Don Norman İlkeleri ile Analiz</p>
+        </header>
+
+        <div class="status" id="status">
+            <span class="status-icon">⚡</span>
+            <span class="status-text">Analiz yapmaya hazır</span>
+        </div>
+
+        <div class="action-buttons">
+            <button id="analyzeBtn" class="btn btn-primary">
+                <span class="btn-icon">🔍</span>
+                Sayfayı Analiz Et
+            </button>
+            <button id="settingsBtn" class="btn btn-secondary">
+                <span class="btn-icon">⚙️</span>
+                Ayarlar
+            </button>
+        </div>
+
+        <div class="settings-panel" id="settingsPanel" style="display: none;">
+            <h3>Webhook Ayarları</h3>
+            <input 
+                type="text" 
+                id="webhookUrl" 
+                placeholder="n8n webhook URL"
+                value="https://demir1200.app.n8n.cloud/webhook/uxdoctor"
+            />
+            <button id="saveSettings" class="btn btn-small">Kaydet</button>
+        </div>
+
+        <div class="results" id="results" style="display: none;">
+            <div class="score-container">
+                <div class="score" id="score">--</div>
+                <p>UX Skoru</p>
+            </div>
+
+            <div class="ai-summary" id="aiSummary" style="display: none; padding: 15px; background: #f8f9fa; border-radius: 8px; margin: 15px 0; font-size: 13px; line-height: 1.6; color: #495057;"></div>
+
+            <div class="principles">
+                <h3>Don Norman İlkeleri</h3>
+                <div class="principle-grid">
+                    <div class="principle-item">
+                        <span class="principle-icon" id="icon-visibility">◯</span>
+                        <span class="principle-name">Görünürlük</span>
+                    </div>
+                    <div class="principle-item">
+                        <span class="principle-icon" id="icon-feedback">◯</span>
+                        <span class="principle-name">Geri Bildirim</span>
+                    </div>
+                    <div class="principle-item">
+                        <span class="principle-icon" id="icon-constraints">◯</span>
+                        <span class="principle-name">Kısıtlamalar</span>
+                    </div>
+                    <div class="principle-item">
+                        <span class="principle-icon" id="icon-consistency">◯</span>
+                        <span class="principle-name">Tutarlılık</span>
+                    </div>
+                    <div class="principle-item">
+                        <span class="principle-icon" id="icon-affordance">◯</span>
+                        <span class="principle-name">Kullanılabilirlik</span>
+                    </div>
+                    <div class="principle-item">
+                        <span class="principle-icon" id="icon-mapping">◯</span>
+                        <span class="principle-name">Eşleştirme</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="issues" id="issues"></div>
+
+            <button id="detailsBtn" class="btn btn-secondary">
+                Detaylı Rapor
+            </button>
+        </div>
+
+        <footer>
+            <p>Don Norman Prensipleri © 2025</p>
+        </footer>
+    </div>
+
+    <script src="analyzer.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>
